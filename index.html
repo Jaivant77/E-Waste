@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoRoute — E-Waste Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/>
+            <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/>
+            <path d="m14 16-3 3 3 3"/>
+            <path d="M8.293 13.596 7.196 9.5 3.1 10.598"/>
+            <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/>
+            <path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">EcoRoute</span>
+          <span class="brand-subtitle">E-Waste Segregation</span>
+        </div>
+        <button type="button" class="icon-btn sidebar-close-btn" id="btn-close-sidebar" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item is-active" data-view="dashboard" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="9" rx="1"/>
+              <rect x="14" y="3" width="7" height="5" rx="1"/>
+              <rect x="14" y="12" width="7" height="9" rx="1"/>
+              <rect x="3" y="16" width="7" height="5" rx="1"/>
+            </svg>
+          </span>
+          <span class="nav-label">Dashboard</span>
+          <span class="nav-badge nav-badge-alert is-hidden" id="nav-badge-alerts">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="sort-register">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"/>
+              <path d="m8 7 4-4 4 4"/>
+              <path d="M4 12h16"/>
+              <circle cx="12" cy="12" r="9"/>
+            </svg>
+          </span>
+          <span class="nav-label">Sort &amp; Register</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="bins">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18"/>
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+              <line x1="10" y1="11" x2="10" y2="17"/>
+              <line x1="14" y1="11" x2="14" y2="17"/>
+            </svg>
+          </span>
+          <span class="nav-label">Bin Monitoring</span>
+          <span class="nav-badge nav-badge-warn is-hidden" id="nav-badge-bins">!</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="history">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="16" y2="17"/>
+            </svg>
+          </span>
+          <span class="nav-label">Item History</span>
+          <span class="nav-badge" id="nav-badge-history">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="collection">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 17h4V5H2v12h3"/>
+              <path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/>
+              <circle cx="7.5" cy="17.5" r="2.5"/>
+              <circle cx="17.5" cy="17.5" r="2.5"/>
+            </svg>
+          </span>
+          <span class="nav-label">Collection</span>
+          <span class="nav-badge nav-badge-emerald is-hidden" id="nav-badge-collection">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-pill" title="Data persists locally in browser localStorage">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Local Browser Storage</span>
+        </div>
+
+        <div class="sidebar-actions">
+          <button type="button" class="btn btn-secondary btn-sm btn-block" id="btn-export-csv">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Export CSV
+          </button>
+
+          <button type="button" class="btn btn-ghost btn-sm btn-block" id="btn-reset-demo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            Reset Demo Data
+          </button>
+
+          <button type="button" class="btn btn-danger-ghost btn-sm btn-block" id="btn-clear-all">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 6h18"/>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+              <path d="M10 11v6M14 11v6"/>
+            </svg>
+            Clear All Data
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="btn-mobile-menu" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="page-title">Dashboard</h1>
+            <p class="page-subtitle" id="page-subtitle">Real-time e-waste segregation, bin capacities, and collection alerts</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="demo-banner-pill" id="demo-mode-badge" title="Sample records are clearly tagged DEMO. Reset or clear anytime.">
+            <span class="demo-dot" aria-hidden="true"></span>
+            Demo Data Loaded
+          </span>
+          <button type="button" class="btn btn-secondary btn-sm hide-mobile" id="btn-topbar-csv">
+            Export CSV
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-quick-register">
+            + Sort &amp; Register
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Views -->
+      <main class="main-content" id="main-content">
+
+        <!-- ============================================================
+             VIEW 1: DASHBOARD
+        ============================================================ -->
+        <section class="view-section is-active" id="view-dashboard" aria-labelledby="page-title">
+          <!-- Hazard Banner for Swollen Batteries -->
+          <div id="dashboard-hazard-banner"></div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Registered Items</span>
+                <span class="kpi-icon kpi-icon-emerald" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-total-items">0</div>
+              <div class="kpi-meta" id="kpi-total-meta">All tracked e-waste tags</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Awaiting Collection</span>
+                <span class="kpi-icon kpi-icon-blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-awaiting-count">0</div>
+              <div class="kpi-meta" id="kpi-awaiting-meta">Currently stored across bins</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Collection Alerts</span>
+                <span class="kpi-icon kpi-icon-amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-alerts-count">0</div>
+              <div class="kpi-meta" id="kpi-alerts-meta">80% fill, 30-day &amp; hazards</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Handed Over</span>
+                <span class="kpi-icon kpi-icon-teal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-collected-count">0</div>
+              <div class="kpi-meta" id="kpi-collected-meta">Verified receiver handovers</div>
+            </article>
+          </div>
+
+          <!-- Bin Status Overview Cards -->
+          <div class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Bin Status Overview</h2>
+                <p class="section-desc">Live fill levels across GREEN, YELLOW, BLUE, and BLACK segregation streams</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-goto="bins">Open Bin Monitoring →</button>
+            </div>
+            <div class="dashboard-bin-grid" id="dashboard-bin-cards"></div>
+          </div>
+
+          <!-- Two-Column Insights: Collection Alerts & Recent Items -->
+          <div class="dashboard-two-col">
+            <article class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Collection Alerts</h2>
+                  <p class="panel-subtitle">Bins at ≥ 80% fill, items ≥ 30 days, and swollen battery hazards</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-goto="collection">Manage Handovers</button>
+              </div>
+              <div class="panel-body" id="dashboard-alerts-list"></div>
+            </article>
+
+            <article class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Recent Registered Items</h2>
+                  <p class="panel-subtitle">Latest e-waste tags logged in local storage</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-goto="history">View All</button>
+              </div>
+              <div class="panel-body" id="dashboard-recent-items"></div>
+            </article>
+          </div>
+
+          <!-- Items Awaiting Collection -->
+          <article class="panel-card section-block">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Items Awaiting Collection</h2>
+                <p class="panel-subtitle">Stored items ordered by longest storage duration so aging inventory is cleared first</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-goto="collection">Schedule Handover →</button>
+            </div>
+            <div class="panel-body" id="dashboard-awaiting-list"></div>
+          </article>
+        </section>
+
+        <!-- ============================================================
+             VIEW 2: SMART E-WASTE SORTING & ITEM REGISTRATION
+        ============================================================ -->
+        <section class="view-section" id="view-sort-register" aria-label="Smart E-Waste Sorting and Item Registration">
+          <div class="sort-layout">
+            <!-- Sorting Form Card -->
+            <article class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Smart E-Waste Sorting Form</h2>
+                  <p class="panel-subtitle">Enter device attributes to determine safe routing before registration</p>
+                </div>
+              </div>
+
+              <form id="sort-form" class="form-stack" novalidate>
+                <div class="form-group">
+                  <label for="item-name" class="form-label">Item Name <span class="req">*</span></label>
+                  <input type="text" id="item-name" class="form-control" placeholder="e.g., Dell Latitude 5420, Loose 18650 Battery" maxlength="100" required>
+                  <span class="field-error" id="err-item-name" role="alert"></span>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="item-category" class="form-label">Item Category <span class="req">*</span></label>
+                    <select id="item-category" class="form-control" required>
+                      <option value="">-- Select category --</option>
+                      <option value="Laptop / Computer">Laptop / Computer</option>
+                      <option value="Smartphone / Tablet">Smartphone / Tablet</option>
+                      <option value="Monitor / Display">Monitor / Display</option>
+                      <option value="Printer / Peripheral">Printer / Peripheral</option>
+                      <option value="Networking Equipment">Networking Equipment</option>
+                      <option value="Audio / Consumer Electronics">Audio / Consumer Electronics</option>
+                      <option value="Loose Battery">Loose Battery</option>
+                      <option value="Cables / Chargers / Accessories">Cables / Chargers / Accessories</option>
+                      <option value="Small Appliance / Other E-Waste">Small Appliance / Other E-Waste</option>
+                    </select>
+                    <span class="field-error" id="err-item-category" role="alert"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="working-condition" class="form-label">Working Condition <span class="req">*</span></label>
+                    <select id="working-condition" class="form-control" required>
+                      <option value="">-- Select condition --</option>
+                      <option value="working">Working (Functional)</option>
+                      <option value="faulty">Faulty / Partially Working</option>
+                      <option value="not_working">Not Working / Dead</option>
+                    </select>
+                    <span class="field-error" id="err-working-condition" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="battery-condition" class="form-label">Battery Condition <span class="req">*</span></label>
+                    <select id="battery-condition" class="form-control" required>
+                      <option value="">-- Select battery state --</option>
+                      <option value="none">No Battery</option>
+                      <option value="intact">Intact / Sealed Battery</option>
+                      <option value="loose_damaged">Loose or Damaged Battery</option>
+                      <option value="swollen">Swollen Battery (Hazard)</option>
+                    </select>
+                    <span class="field-error" id="err-battery-condition" role="alert"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="repairability" class="form-label">Repairability <span class="req">*</span></label>
+                    <select id="repairability" class="form-control" required>
+                      <option value="">-- Select repairability --</option>
+                      <option value="repairable">Repairable</option>
+                      <option value="non_repairable">Non-Repairable</option>
+                      <option value="na">N/A (Working / Standalone Battery)</option>
+                    </select>
+                    <span class="field-error" id="err-repairability" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="item-date" class="form-label">Registration Date <span class="req">*</span></label>
+                    <input type="date" id="item-date" class="form-control" required>
+                    <span class="field-error" id="err-item-date" role="alert"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="item-notes" class="form-label">Handling Notes (Optional)</label>
+                    <input type="text" id="item-notes" class="form-control" placeholder="Asset tag, serial, or inspection remark" maxlength="160">
+                  </div>
+                </div>
+
+                <!-- Data Wipe Confirmation (highlighted when GREEN bin applies) -->
+                <div class="checkbox-card is-hidden" id="data-wipe-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="item-data-wiped">
+                    <span>
+                      <strong>Data Wiping / Factory Reset Completed</strong>
+                      <small>Required prior to releasing GREEN bin items for reuse.</small>
+                    </span>
+                  </label>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="btn-register-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    Register Item &amp; Generate Tag
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="btn-reset-form">Clear Form</button>
+                </div>
+              </form>
+            </article>
+
+            <!-- Live Sorting Decision & Registration Result -->
+            <div class="sort-side-stack">
+              <!-- Live Swollen Battery Warning -->
+              <div class="safety-warning-card is-hidden" id="swollen-safety-warning" role="alert">
+                <div class="safety-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>SAFETY WARNING: Swollen Battery Detected</h3>
+                  <p><strong>Isolate immediately in a separate dry sand tray</strong> away from heat, moisture, and combustible materials. Do NOT place inside GREEN, YELLOW, BLUE, or standard BLACK bins. Do not puncture, compress, or attempt to charge.</p>
+                </div>
+              </div>
+
+              <!-- Recommended Bin Card -->
+              <article class="panel-card decision-card" id="sorting-decision-card">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Recommended Bin &amp; Routing</h2>
+                    <p class="panel-subtitle">Live decision preview prior to registration</p>
+                  </div>
+                  <span class="tag-preview" id="decision-tag-preview">Next Tag: EW-2026-0001</span>
+                </div>
+                <div class="panel-body" id="sorting-decision-body">
+                  <!-- Populated dynamically by JS -->
+                </div>
+              </article>
+
+              <!-- Registration Success Confirmation -->
+              <article class="success-result-card is-hidden" id="registration-success-card" aria-live="polite"></article>
+
+              <!-- Sorting Rules Guide -->
+              <article class="panel-card">
+                <div class="panel-header">
+                  <h2 class="panel-title">Segregation Routing Rules</h2>
+                </div>
+                <div class="panel-body">
+                  <ul class="rules-list">
+                    <li><span class="rule-pill pill-hazard">SAND TRAY</span> Swollen batteries → Isolate in separate dry sand tray + safety warning</li>
+                    <li><span class="rule-pill pill-black">BLACK</span> Loose or damaged batteries → Battery stream containment</li>
+                    <li><span class="rule-pill pill-green">GREEN</span> Working electronic devices → Reuse stream after data wiping</li>
+                    <li><span class="rule-pill pill-yellow">YELLOW</span> Repairable devices → Refurbish &amp; diagnostics stream</li>
+                    <li><span class="rule-pill pill-blue">BLUE</span> Other non-repairable e-waste → Material recycling stream</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             VIEW 3: BIN MONITORING
+        ============================================================ -->
+        <section class="view-section" id="view-bins" aria-label="Bin Monitoring">
+          <div id="bins-alerts-summary"></div>
+
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Segregation Bins Status</h2>
+              <p class="section-desc">Fill alerts trigger at ≥ 80% capacity and aging alerts trigger when stored items reach ≥ 30 days</p>
+            </div>
+          </div>
+
+          <!-- Four Color-Coded Bin Cards -->
+          <div class="bins-grid" id="bin-cards-grid"></div>
+
+          <!-- Separate Sand Tray Hazardous Containment Card -->
+          <div class="section-block" id="sand-tray-section"></div>
+        </section>
+
+        <!-- ============================================================
+             VIEW 4: ITEM HISTORY
+        ============================================================ -->
+        <section class="view-section" id="view-history" aria-label="Item History">
+          <article class="panel-card">
+            <div class="panel-header history-header">
+              <div>
+                <h2 class="panel-title">Registered E-Waste Records</h2>
+                <p class="panel-subtitle" id="history-count">0 records</p>
+              </div>
+              <div class="header-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-history-export">Export CSV</button>
+                <button type="button" class="btn btn-primary btn-sm" data-goto="sort-register">+ Register New Item</button>
+              </div>
+            </div>
+
+            <!-- Search & Filter Toolbar -->
+            <div class="filters-bar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="search" id="history-search" class="form-control" placeholder="Search tag, item name, category, notes..." aria-label="Search registered items">
+              </div>
+
+              <select id="filter-bin" class="form-control" aria-label="Filter by assigned bin">
+                <option value="ALL">All Bins</option>
+                <option value="GREEN">GREEN – Reuse</option>
+                <option value="YELLOW">YELLOW – Refurbish</option>
+                <option value="BLUE">BLUE – Recycle</option>
+                <option value="BLACK">BLACK – Battery Stream</option>
+                <option value="SAND_TRAY">SAND TRAY – Hazard Isolation</option>
+              </select>
+
+              <select id="filter-status" class="form-control" aria-label="Filter by collection status">
+                <option value="ALL">All Statuses</option>
+                <option value="Awaiting Collection">Awaiting Collection</option>
+                <option value="Collected">Collected</option>
+              </select>
+
+              <select id="filter-category" class="form-control" aria-label="Filter by category">
+                <option value="ALL">All Categories</option>
+                <option value="Laptop / Computer">Laptop / Computer</option>
+                <option value="Smartphone / Tablet">Smartphone / Tablet</option>
+                <option value="Monitor / Display">Monitor / Display</option>
+                <option value="Printer / Peripheral">Printer / Peripheral</option>
+                <option value="Networking Equipment">Networking Equipment</option>
+                <option value="Audio / Consumer Electronics">Audio / Consumer Electronics</option>
+                <option value="Loose Battery">Loose Battery</option>
+                <option value="Cables / Chargers / Accessories">Cables / Chargers / Accessories</option>
+                <option value="Small Appliance / Other E-Waste">Small Appliance / Other E-Waste</option>
+              </select>
+
+              <select id="filter-sort" class="form-control" aria-label="Sort records">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="age_desc">Longest Stored (Age)</option>
+                <option value="tag_asc">Tag Number (A–Z)</option>
+              </select>
+
+              <label class="aged-toggle">
+                <input type="checkbox" id="filter-aged">
+                <span>≥ 30d Aged</span>
+              </label>
+
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-filters">Clear Filters</button>
+            </div>
+
+            <!-- Table -->
+            <div class="table-wrapper" id="history-table-wrapper">
+              <table class="data-table" id="history-table">
+                <thead>
+                  <tr>
+                    <th>Tag Number</th>
+                    <th>Item &amp; Category</th>
+                    <th>Condition Details</th>
+                    <th>Assigned Stream</th>
+                    <th>Registered &amp; Age</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody"></tbody>
+              </table>
+            </div>
+
+            <div id="history-empty-state" class="is-hidden"></div>
+          </article>
+        </section>
+
+        <!-- ============================================================
+             VIEW 5: COLLECTION MANAGEMENT
+        ============================================================ -->
+        <section class="view-section" id="view-collection" aria-label="Collection Management">
+          <div class="verification-notice-banner">
+            <div class="notice-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Mandatory Manual Receiver Verification Policy</h3>
+              <p>Handover cannot be completed without explicit operator verification. Receiver credentials and manifest sign-off are <strong>never assumed or verified automatically</strong>.</p>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Bins Ready for Handover</h2>
+              <p class="section-desc">Verify an authorized collector before releasing stored items from a bin</p>
+            </div>
+          </div>
+
+          <div class="collection-grid" id="collection-bins-grid"></div>
+
+          <article class="panel-card section-block" id="handover-log-section">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Completed Handover Log</h2>
+                <p class="panel-subtitle" id="handover-count-label">Audit trail of verified e-waste transfers</p>
+              </div>
+            </div>
+            <div class="panel-body" id="handover-log-body"></div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 1: EDIT ITEM RECORD
+  ============================================================ -->
+  <div class="modal-backdrop is-hidden" id="modal-edit-item" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="edit-modal-title">Edit Item Record</h2>
+          <p class="modal-subtitle" id="edit-modal-tag">Tag: —</p>
+        </div>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="modal-edit-item" aria-label="Close edit modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="edit-item-form" class="modal-body form-stack" novalidate>
+        <input type="hidden" id="edit-item-id">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-item-name" class="form-label">Item Name <span class="req">*</span></label>
+            <input type="text" id="edit-item-name" class="form-control" maxlength="100" required>
+            <span class="field-error" id="err-edit-name" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-item-category" class="form-label">Category <span class="req">*</span></label>
+            <select id="edit-item-category" class="form-control" required>
+              <option value="Laptop / Computer">Laptop / Computer</option>
+              <option value="Smartphone / Tablet">Smartphone / Tablet</option>
+              <option value="Monitor / Display">Monitor / Display</option>
+              <option value="Printer / Peripheral">Printer / Peripheral</option>
+              <option value="Networking Equipment">Networking Equipment</option>
+              <option value="Audio / Consumer Electronics">Audio / Consumer Electronics</option>
+              <option value="Loose Battery">Loose Battery</option>
+              <option value="Cables / Chargers / Accessories">Cables / Chargers / Accessories</option>
+              <option value="Small Appliance / Other E-Waste">Small Appliance / Other E-Waste</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-working-condition" class="form-label">Working Condition <span class="req">*</span></label>
+            <select id="edit-working-condition" class="form-control" required>
+              <option value="working">Working (Functional)</option>
+              <option value="faulty">Faulty / Partially Working</option>
+              <option value="not_working">Not Working / Dead</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-battery-condition" class="form-label">Battery Condition <span class="req">*</span></label>
+            <select id="edit-battery-condition" class="form-control" required>
+              <option value="none">No Battery</option>
+              <option value="intact">Intact / Sealed Battery</option>
+              <option value="loose_damaged">Loose or Damaged Battery</option>
+              <option value="swollen">Swollen Battery (Hazard)</option>
+            </select>
+            <span class="field-error" id="err-edit-battery" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-repairability" class="form-label">Repairability <span class="req">*</span></label>
+            <select id="edit-repairability" class="form-control" required>
+              <option value="repairable">Repairable</option>
+              <option value="non_repairable">Non-Repairable</option>
+              <option value="na">N/A (Working / Standalone Battery)</option>
+            </select>
+            <span class="field-error" id="err-edit-repairability" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-item-date" class="form-label">Registered Date <span class="req">*</span></label>
+            <input type="date" id="edit-item-date" class="form-control" required>
+            <span class="field-error" id="err-edit-date" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="edit-rule-preview" id="edit-rule-preview"></div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-assigned-bin" class="form-label">Assigned Bin / Stream</label>
+            <select id="edit-assigned-bin" class="form-control">
+              <option value="GREEN">GREEN – Reuse</option>
+              <option value="YELLOW">YELLOW – Refurbish</option>
+              <option value="BLUE">BLUE – Recycle</option>
+              <option value="BLACK">BLACK – Battery Stream</option>
+              <option value="SAND_TRAY">SAND TRAY – Hazardous Isolation</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-item-notes" class="form-label">Handling Notes</label>
+            <input type="text" id="edit-item-notes" class="form-control" maxlength="160">
+          </div>
+        </div>
+
+        <div class="checkbox-card" id="edit-data-wiped-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="edit-data-wiped">
+            <span>
+              <strong>Data Wiping / Factory Reset Completed</strong>
+              <small>Applicable to working reuse electronics in GREEN bin.</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-edit-item">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 2: RECEIVER VERIFICATION & HANDOVER
+  ============================================================ -->
+  <div class="modal-backdrop is-hidden" id="modal-handover" role="dialog" aria-modal="true" aria-labelledby="handover-modal-title">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="handover-modal-title">Verify Receiver &amp; Complete Handover</h2>
+          <p class="modal-subtitle" id="handover-modal-subtitle">Stream: —</p>
+        </div>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="modal-handover" aria-label="Close handover modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="handover-form" class="modal-body form-stack" novalidate>
+        <input type="hidden" id="handover-bin-key">
+
+        <div class="verification-status-box" id="handover-verification-status">
+          <span class="status-dot"></span>
+          <span>Receiver Verification Status: <strong>Pending Manual Operator Verification</strong></span>
+        </div>
+
+        <div class="handover-items-preview" id="handover-items-preview"></div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="receiver-name" class="form-label">Authorized Receiver / Facility Name <span class="req">*</span></label>
+            <input type="text" id="receiver-name" class="form-control" placeholder="e.g., GreenCycle Certified Recyclers" maxlength="100" required>
+            <span class="field-error" id="err-receiver-name" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="receiver-id" class="form-label">Receiver License / ID / Manifest Ref <span class="req">*</span></label>
+            <input type="text" id="receiver-id" class="form-control" placeholder="e.g., RCV-2026-8841" maxlength="60" required>
+            <span class="field-error" id="err-receiver-id" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="handover-date" class="form-label">Handover Date <span class="req">*</span></label>
+            <input type="date" id="handover-date" class="form-control" required>
+            <span class="field-error" id="err-handover-date" role="alert"></span>
+          </div>
+          <div class="form-group">
+            <label for="handover-notes" class="form-label">Handover Notes (Optional)</label>
+            <input type="text" id="handover-notes" class="form-control" placeholder="Vehicle number or container seal ID" maxlength="140">
+          </div>
+        </div>
+
+        <div class="verification-checks">
+          <p class="checks-heading">Manual Verification Checklist (Required — Never Auto-Verified)</p>
+          <label class="checkbox-label">
+            <input type="checkbox" id="verify-id-checked">
+            <span>I have physically verified the receiver's identity and authorization credentials.</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="verify-manifest-signed">
+            <span>The receiver has inspected the items listed above and signed the handover manifest.</span>
+          </label>
+          <span class="field-error" id="err-verify-checks" role="alert"></span>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-handover">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-confirm-handover">Complete Verified Handover</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 3: BIN CAPACITY SETTINGS
+  ============================================================ -->
+  <div class="modal-backdrop is-hidden" id="modal-capacity" role="dialog" aria-modal="true" aria-labelledby="capacity-modal-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="capacity-modal-title">Configure Bin Capacity</h2>
+          <p class="modal-subtitle" id="capacity-modal-subtitle">Set maximum item capacity for fill alerts</p>
+        </div>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="modal-capacity" aria-label="Close capacity modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="capacity-form" class="modal-body form-stack" novalidate>
+        <input type="hidden" id="capacity-bin-key">
+        <div class="form-group">
+          <label for="capacity-value" class="form-label">Maximum Item Capacity (1–500) <span class="req">*</span></label>
+          <input type="number" id="capacity-value" class="form-control" min="1" max="500" required>
+          <span class="field-error" id="err-capacity-value" role="alert"></span>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-capacity">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Capacity</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 4: REUSABLE CONFIRMATION DIALOG
+  ============================================================ -->
+  <div class="modal-backdrop is-hidden" id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirm-modal-title">Confirm Action</h2>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="modal-confirm" aria-label="Close confirmation dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-message" id="confirm-modal-message"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-confirm">Cancel</button>
+        <button type="button" class="btn btn-danger" id="btn-confirm-proceed">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
